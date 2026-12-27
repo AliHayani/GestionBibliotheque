@@ -1,0 +1,29 @@
+@model Livre
+
+<div class="mb-3">
+    <label asp-for="Titre" class="form-label"></label>
+    <input asp-for="Titre" class="form-control" />
+    <span asp-validation-for="Titre" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Auteur" class="form-label"></label>
+    <input asp-for="Auteur" class="form-control" />
+    <span asp-validation-for="Auteur" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Isbn" class="form-label"></label>
+    <input asp-for="Isbn" class="form-control" />
+    <span asp-validation-for="Isbn" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Categorie" class="form-label"></label>
+    <select asp-for="Categorie" asp-items="Html.GetEnumSelectList<Categorie>()" class="form-select">
+        <option value="">-- Choisir --</option>
+    </select>
+    <span asp-validation-for="Categorie" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Annee" class="form-label"></label>
+    <input asp-for="Annee" class="form-control" />
+    <span asp-validation-for="Annee" class="text-danger"></span>
+</div>

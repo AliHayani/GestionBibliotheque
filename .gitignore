@@ -1,0 +1,29 @@
+# Compilation et Visual Studio
+bin/
+obj/
+.vs/
+*.user
+Output-Build.txt
+
+# Dépendances et publication
+node_modules/
+packages/
+publish/
+/dist/
+
+# Secrets et configuration locale
+.env
+.env.*
+*.pfx
+*.pem
+*.key
+*.pubxml
+secrets.json
+appsettings.*.local.json
+
+# Bases de données locales
+*.mdf
+*.ldf
+*.bak
+
+.claude/settings.local.json

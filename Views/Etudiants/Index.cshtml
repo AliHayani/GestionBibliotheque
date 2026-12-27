@@ -1,0 +1,40 @@
+@model List<Etudiant>
+@{
+    ViewData["Title"] = "Liste des étudiants";
+}
+
+<h1>Liste des étudiants</h1>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success" role="status">@TempData["Message"]</div>
+}
+
+<p><a class="btn btn-primary" asp-action="Ajouter">Ajouter un étudiant</a></p>
+
+@if (Model.Count == 0)
+{
+    <p>Aucun étudiant pour le moment.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th scope="col">Nom</th>
+                <th scope="col">Prénom</th>
+                <th scope="col">E-mail</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var etudiant in Model)
+            {
+                <tr>
+                    <td>@etudiant.Nom</td>
+                    <td>@etudiant.Prenom</td>
+                    <td>@etudiant.Email</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

@@ -1,0 +1,68 @@
+@model List<Emprunt>
+@{
+    ViewData["Title"] = "Liste des emprunts";
+}
+
+<h1>Liste des emprunts</h1>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success" role="status">@TempData["Message"]</div>
+}
+
+<p><a class="btn btn-primary" asp-action="Ajouter">Nouvel emprunt</a></p>
+
+@if (Model.Count == 0)
+{
+    <p>Aucun emprunt pour le moment.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th scope="col">Livre</th>
+                <th scope="col">Exemplaire</th>
+                <th scope="col">Étudiant</th>
+                <th scope="col">Emprunté le</th>
+                <th scope="col">À rendre au plus tard le</th>
+                <th scope="col">État</th>
+                <th scope="col">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var emprunt in Model)
+            {
+                <tr>
+                    <td>@emprunt.Exemplaire!.Livre!.Titre</td>
+                    <td>@emprunt.Exemplaire.Code</td>
+                    <td>@emprunt.Etudiant!.Nom @emprunt.Etudiant.Prenom</td>
+                    <td>@emprunt.DateEmprunt.ToString("dd/MM/yyyy")</td>
+                    <td>@emprunt.DateLimite.ToString("dd/MM/yyyy")</td>
+                    <td>
+                        @if (emprunt.DateRetour != null)
+                        {
+                            <span>Rendu le @emprunt.DateRetour.Value.ToString("dd/MM/yyyy")</span>
+                        }
+                        else if (emprunt.EnRetard)
+                        {
+                            <strong class="text-danger">En retard</strong>
+                        }
+                        else
+                        {
+                            <span>En cours</span>
+                        }
+                    </td>
+                    <td>
+                        @if (emprunt.DateRetour == null)
+                        {
+                            <form asp-action="Retourner" asp-route-id="@emprunt.Id" method="post" onsubmit="return confirm('Confirmer le retour ?')">
+                                <button type="submit" class="btn btn-sm btn-secondary">Enregistrer le retour</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
