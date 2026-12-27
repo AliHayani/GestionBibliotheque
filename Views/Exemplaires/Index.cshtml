@@ -1,0 +1,56 @@
+@model Exemplaire
+@{
+    ViewData["Title"] = "Exemplaires";
+    var livre = (Livre)ViewBag.Livre;
+    var exemplaires = (List<Exemplaire>)ViewBag.Exemplaires;
+    var idsEmpruntes = (List<int?>)ViewBag.IdsEmpruntes;
+}
+
+<h1>Exemplaires</h1>
+<p>Livre : <strong>@livre.Titre</strong> de @livre.Auteur</p>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success" role="status">@TempData["Message"]</div>
+}
+
+@if (exemplaires.Count == 0)
+{
+    <p>Aucun exemplaire pour ce livre.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th scope="col">Code</th>
+                <th scope="col">État</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var exemplaire in exemplaires)
+            {
+                <tr>
+                    <td>@exemplaire.Code</td>
+                    <td>@(idsEmpruntes.Contains(exemplaire.Id) ? "Emprunté" : "Disponible")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<h2 class="h4">Ajouter un exemplaire</h2>
+<form asp-action="Ajouter" method="post" class="col-md-6">
+    <input type="hidden" asp-for="LivreId" />
+    <div class="mb-3">
+        <label asp-for="Code" class="form-label"></label>
+        <input asp-for="Code" class="form-control" placeholder="Exemple : EX-001" />
+        <span asp-validation-for="Code" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Enregistrer</button>
+    <a asp-controller="Livres" asp-action="Index" class="btn btn-secondary">Retour aux livres</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

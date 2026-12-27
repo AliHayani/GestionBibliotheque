@@ -1,0 +1,65 @@
+@model List<Livre>
+@{
+    ViewData["Title"] = "Liste des livres";
+}
+
+<h1>Liste des livres</h1>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success" role="status">@TempData["Message"]</div>
+}
+
+@if (TempData["Erreur"] != null)
+{
+    <div class="alert alert-danger" role="alert">@TempData["Erreur"]</div>
+}
+
+<p><a class="btn btn-primary" asp-action="Ajouter">Ajouter un livre</a></p>
+
+<form asp-action="Index" method="get" class="row g-2 mb-3">
+    <div class="col-md-4">
+        <input type="search" name="recherche" value="@ViewData["Recherche"]" class="form-control"
+               placeholder="Titre ou auteur" aria-label="Rechercher par titre ou auteur" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-secondary">Rechercher</button>
+    </div>
+</form>
+
+@if (Model.Count == 0)
+{
+    <p>Aucun livre trouvé.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th scope="col">Titre</th>
+                <th scope="col">Auteur</th>
+                <th scope="col">ISBN</th>
+                <th scope="col">Catégorie</th>
+                <th scope="col">Année</th>
+                <th scope="col">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var livre in Model)
+            {
+                <tr>
+                    <td>@livre.Titre</td>
+                    <td>@livre.Auteur</td>
+                    <td>@livre.Isbn</td>
+                    <td>@Html.DisplayFor(m => livre.Categorie)</td>
+                    <td>@livre.Annee</td>
+                    <td>
+                        <a asp-controller="Exemplaires" asp-action="Index" asp-route-livreId="@livre.Id">Exemplaires</a> |
+                        <a asp-action="Modifier" asp-route-id="@livre.Id">Modifier</a> |
+                        <a asp-action="Supprimer" asp-route-id="@livre.Id">Supprimer</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
