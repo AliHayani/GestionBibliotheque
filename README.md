@@ -27,29 +27,24 @@ Windows, SDK .NET 11.0.101, EF Core 11.0.1, SQL Server LocalDB, Visual Studio 20
 
 ## Installer et lancer
 Le plus simple : double-cliquer sur `demarrer.cmd` (vérifie les outils, crée la base, ajoute
-les données, lance le site). `demarrer.cmd -Remplacer` remplace une ancienne base, après une
+les données, demande le mot de passe du bibliothécaire au premier lancement, lance le site). `demarrer.cmd -Remplacer` remplace une ancienne base, après une
 sauvegarde dans Documents. À la main :
 ```powershell
-dotnet tool install --global dotnet-ef --version 11.0.1
-dotnet restore
-dotnet ef database update
+dotnet user-secrets set "Bibliothecaire:MotDePasse" (Read-Host "Mot de passe")
 dotnet run --launch-profile http
 ```
-Ouvrir ensuite http://localhost:5025. Dans Visual Studio : `Update-Database` dans
-Package Manager Console, puis `F5`. La base créée est vide :
+Ouvrir ensuite http://localhost:5025. Dans Visual Studio, `F5` remplace la deuxième commande.
+Le site crée la base au démarrage, mais elle est vide :
 exécuter `donnees-bibliotheque.sql` (dans SSMS) pour ajouter les données d'exemple.
 
 ## Premier bibliothécaire
-Une fois par PC, choisir son mot de passe (8 caractères minimum), puis relancer le site :
-```powershell
-dotnet user-secrets set "Bibliothecaire:MotDePasse" (Read-Host "Mot de passe")
-```
-Compte : `bibliothecaire@example.com`. Le mot de passe reste sur le PC, jamais dans le code ni sur
-GitHub. Il sert seulement à créer le compte : ensuite, utiliser « Changer mon mot de passe ».
+Compte : `bibliothecaire@example.com`. Le mot de passe (8 caractères minimum) est choisi au premier
+lancement de `demarrer.cmd`, ou avec `dotnet user-secrets` (ci-dessus). Il n'est jamais dans le code
+ni sur GitHub. Il sert seulement à créer le compte : ensuite, utiliser « Changer mon mot de passe ».
 
 ## Tester
-`dotnet test` (arrêter le site avant), ou **Test > Run All Tests** dans Visual Studio. Les 11 tests des
-règles d'emprunt sont dans `GestionBibliotheque.Tests/`, avec une base en mémoire. À la main : ajouter un livre,
+`dotnet test` (arrêter le site avant), ou **Test > Run All Tests** dans Visual Studio. Les 13 tests
+(règles d'emprunt et droits d'accès) sont dans `GestionBibliotheque.Tests/`, avec une base en mémoire. À la main : ajouter un livre,
 un exemplaire et un étudiant, faire un emprunt, puis enregistrer le retour.
 
 ## Variables d'environnement

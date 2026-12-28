@@ -1,8 +1,9 @@
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 
 namespace GestionBibliotheque.Data;
 
-// Au démarrage : crée les deux rôles et le premier bibliothécaire s'ils n'existent pas.
+// Au démarrage : crée la base si elle manque, les deux rôles et le premier bibliothécaire s'ils n'existent pas.
 public static class ComptesInitiaux
 {
     private const string Email = "bibliothecaire@example.com";
@@ -10,6 +11,9 @@ public static class ComptesInitiaux
     public static async Task Creer(WebApplication app)
     {
         using var scope = app.Services.CreateScope();
+        // Crée la base et ses tables, ou applique les nouvelles migrations.
+        await scope.ServiceProvider.GetRequiredService<ApplicationDbContext>().Database.MigrateAsync();
+
         var roles = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
         var comptes = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
 

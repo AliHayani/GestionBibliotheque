@@ -58,5 +58,13 @@ else {
     Write-Host 'La base contient deja des donnees : elles sont gardees. Pour les remplacer : .\demarrer.cmd -Remplacer' -ForegroundColor Yellow
 }
 
+# Le site cree le compte au demarrage avec ce mot de passe. Il n'est pas garde sur le PC.
+$bibliothecaires = "SELECT COUNT(*) FROM AspNetUserRoles ur JOIN AspNetRoles r ON r.Id = ur.RoleId WHERE r.Name = 'Bibliothecaire'"
+if ((Invoke-Sql $bibliothecaires) -eq 0) {
+    Write-Host 'Premier lancement : choisis le mot de passe du compte bibliothecaire@example.com' -ForegroundColor Yellow
+    do { $motDePasse = Read-Host 'Mot de passe (8 caracteres minimum)' } while ($motDePasse.Length -lt 8)
+    $env:Bibliothecaire__MotDePasse = $motDePasse
+}
+
 Write-Host 'Site : http://localhost:5025 (Ctrl+C pour arreter)' -ForegroundColor Green
 dotnet run --no-build --launch-profile http
