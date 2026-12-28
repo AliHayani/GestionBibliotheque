@@ -35,7 +35,8 @@ dotnet ef database update
 dotnet run --launch-profile http
 ```
 Ouvrir ensuite http://localhost:5025. Dans Visual Studio : `Update-Database` dans
-Package Manager Console, puis `F5`. La base créée est vide.
+Package Manager Console, puis `F5`. La base créée est vide :
+exécuter `donnees-bibliotheque.sql` (dans SSMS) pour ajouter les données d'exemple.
 
 ## Tester
 Aucun test automatique. Vérifier avec `dotnet build`, puis à la main : ajouter un livre,
@@ -53,8 +54,8 @@ Aucune n'est obligatoire.
 - Un livre déjà emprunté ne peut pas être supprimé
 
 ## En cours
-Entraînement à l'oral sur les emprunts : reprendre à la question 2 (à quoi servent
-`EtudiantId` et `ExemplaireId` ?), puis le retard, le retour et la suppression.
+Entraînement à l'oral : les emprunts sont vus (clés, retard, retour, suppression). Revoir
+le retard, puis GET et POST. Ensuite, commencer le point 1 ci-dessous.
 
 ## À faire, dans l'ordre
 1. 3 livres maximum, blocage en cas de retard, une prolongation de 7 jours (si pas en retard)

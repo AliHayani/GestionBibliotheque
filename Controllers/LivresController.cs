@@ -102,7 +102,16 @@ public class LivresController : Controller
         }
 
         _context.Livres.Update(livre);
-        _context.SaveChanges();
+        try
+        {
+            _context.SaveChanges();
+        }
+        catch (DbUpdateException)
+        {
+            // Deux envois en même temps : l'index unique de la base refuse le deuxième.
+            ModelState.AddModelError("Isbn", "Un livre avec cet ISBN existe déjà.");
+            return View(livre);
+        }
 
         TempData["Message"] = "Le livre a été modifié.";
         return RedirectToAction("Index");
@@ -131,7 +140,8 @@ public class LivresController : Controller
         var livre = _context.Livres.Find(id);
         if (livre == null)
         {
-            return NotFound();
+            // Double-clic : le livre est déjà supprimé, on revient à la liste.
+            return RedirectToAction("Index");
         }
 
         // On garde l'historique : un livre déjà emprunté ne peut pas être supprimé.
@@ -142,7 +152,16 @@ public class LivresController : Controller
         }
 
         _context.Livres.Remove(livre);
-        _context.SaveChanges();
+        try
+        {
+            _context.SaveChanges();
+        }
+        catch (DbUpdateException)
+        {
+            // Le livre vient d'être supprimé ou emprunté par une autre demande.
+            TempData["Erreur"] = "Ce livre vient d'être supprimé ou emprunté.";
+            return RedirectToAction("Index");
+        }
 
         TempData["Message"] = "Le livre a été supprimé.";
         return RedirectToAction("Index");

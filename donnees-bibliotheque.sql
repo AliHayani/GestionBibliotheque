@@ -1,5 +1,7 @@
 ﻿-- Donnees de GestionBibliotheque. A lancer apres "dotnet ef database update", sur une base vide.
 USE GestionBibliothequeDB;
+-- Obligatoire pour l'index filtre de Emprunts (sqlcmd le met a OFF).
+SET QUOTED_IDENTIFIER ON;
 GO
 SET XACT_ABORT ON;
 IF EXISTS (SELECT 1 FROM Livres) OR EXISTS (SELECT 1 FROM Etudiants)
