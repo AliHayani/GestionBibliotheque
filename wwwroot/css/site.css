@@ -623,6 +623,7 @@ table.panneau { border-collapse: separate; border-spacing: 0; max-width: 560px; 
 
 /* ---------- Petits écrans ---------- */
 @media (max-width: 991.98px) {
+  .navbar .nav-link { min-height: 44px; }
   .accueil { gap: 32px; }
   .accueil h1 { font-size: 3rem; }
   .livres[data-vue="grille"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -646,7 +647,6 @@ table.panneau { border-collapse: separate; border-spacing: 0; max-width: 560px; 
   .couverture-titre { font-size: 1rem; }
   .apercu { grid-template-columns: 1fr; gap: 24px; padding: 24px; }
   .apercu .couverture { width: 144px; }
-  .navbar .nav-link { min-height: 44px; }
   .students-table { --cell-px: 16px; --avatar-size: 32px; --avatar-gap: 8px; }
 }
 

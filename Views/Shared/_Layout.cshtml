@@ -25,9 +25,11 @@
     <a class="lien-evitement" href="#contenu">Aller au contenu</a>
 
     <header class="entete">
-        <nav class="navbar navbar-expand-md" aria-label="Menu principal">
+        <nav class="navbar navbar-expand-lg" aria-label="Menu principal">
             <div class="container">
                 <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Bibliothèque</a>
+                @if (User.Identity!.IsAuthenticated)
+                {
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
                         aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu">
                     <span class="navbar-toggler-icon"></span>
@@ -42,16 +44,35 @@
                             <a class="nav-link" asp-area="" asp-controller="Livres" asp-action="Index" aria-current="@Actif("Livres")">
                                 <svg class="icone" aria-hidden="true"><use href="#i-livre" /></svg>Livres</a>
                         </li>
+                        @if (User.IsInRole(Roles.Bibliothecaire))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Etudiants" asp-action="Index" aria-current="@Actif("Etudiants")">
+                                    <svg class="icone" aria-hidden="true"><use href="#i-etudiants" /></svg>Étudiants</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Emprunts" asp-action="Index" aria-current="@Actif("Emprunts")">
+                                    <svg class="icone" aria-hidden="true"><use href="#i-emprunts" /></svg>Emprunts</a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="MesEmprunts" asp-action="Index" aria-current="@Actif("MesEmprunts")">
+                                    <svg class="icone" aria-hidden="true"><use href="#i-emprunts" /></svg>Mes emprunts</a>
+                            </li>
+                        }
                         <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Etudiants" asp-action="Index" aria-current="@Actif("Etudiants")">
-                                <svg class="icone" aria-hidden="true"><use href="#i-etudiants" /></svg>Étudiants</a>
+                            <a class="nav-link" asp-area="" asp-controller="Compte" asp-action="MotDePasse" aria-current="@(ViewContext.RouteData.Values["action"]?.ToString() == "MotDePasse" ? "page" : null)">Changer mon mot de passe</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Emprunts" asp-action="Index" aria-current="@Actif("Emprunts")">
-                                <svg class="icone" aria-hidden="true"><use href="#i-emprunts" /></svg>Emprunts</a>
+                            <form asp-area="" asp-controller="Compte" asp-action="Deconnexion" method="post">
+                                <button type="submit" class="nav-link" title="@User.Identity!.Name">Se déconnecter</button>
+                            </form>
                         </li>
                     </ul>
                 </div>
+                }
             </div>
         </nav>
     </header>

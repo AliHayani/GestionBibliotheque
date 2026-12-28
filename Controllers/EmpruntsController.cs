@@ -1,11 +1,13 @@
 using GestionBibliotheque.Data;
 using GestionBibliotheque.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 
 namespace GestionBibliotheque.Controllers;
 
+[Authorize(Roles = Roles.Bibliothecaire)]
 public class EmpruntsController : Controller
 {
     private readonly ApplicationDbContext _context;

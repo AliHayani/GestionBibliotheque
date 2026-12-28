@@ -1,6 +1,7 @@
 @model List<Livre>
 @{
     ViewData["Title"] = "Liste des livres";
+    var bibliothecaire = User.IsInRole(Roles.Bibliothecaire);
 
     string OpenLibrary(string isbn) => $"https://covers.openlibrary.org/b/isbn/{isbn}-L.jpg?default=false";
 
@@ -15,7 +16,10 @@
 
 <div class="page-titre">
     <h1>Liste des livres</h1>
-    <a class="btn btn-primary" asp-action="Ajouter"><svg class="icone" aria-hidden="true"><use href="#i-plus" /></svg>Ajouter un livre</a>
+    @if (bibliothecaire)
+    {
+        <a class="btn btn-primary" asp-action="Ajouter"><svg class="icone" aria-hidden="true"><use href="#i-plus" /></svg>Ajouter un livre</a>
+    }
 </div>
 
 @if (TempData["Message"] != null)
@@ -85,8 +89,11 @@
             <p class="livre-annee">@livre.Annee</p>
             <div class="livre-actions">
                 <a asp-controller="Exemplaires" asp-action="Index" asp-route-livreId="@livre.Id">Exemplaires</a>
-                <a asp-action="Modifier" asp-route-id="@livre.Id">Modifier</a>
-                <a class="lien-danger" asp-action="Supprimer" asp-route-id="@livre.Id">Supprimer</a>
+                @if (bibliothecaire)
+                {
+                    <a asp-action="Modifier" asp-route-id="@livre.Id">Modifier</a>
+                    <a class="lien-danger" asp-action="Supprimer" asp-route-id="@livre.Id">Supprimer</a>
+                }
             </div>
         </article>
     }

@@ -1,10 +1,12 @@
 using GestionBibliotheque.Data;
 using GestionBibliotheque.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace GestionBibliotheque.Controllers;
 
+[Authorize]
 public class ExemplairesController : Controller
 {
     private readonly ApplicationDbContext _context;
@@ -22,6 +24,7 @@ public class ExemplairesController : Controller
     }
 
     // POST : /Exemplaires/Ajouter
+    [Authorize(Roles = Roles.Bibliothecaire)]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public IActionResult Ajouter([Bind("Code,LivreId")] Exemplaire exemplaire)

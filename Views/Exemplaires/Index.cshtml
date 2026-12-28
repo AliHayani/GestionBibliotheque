@@ -39,17 +39,24 @@ else
     </table>
 }
 
-<h2 class="h4">Ajouter un exemplaire</h2>
-<form asp-action="Ajouter" method="post" class="panneau formulaire">
-    <input type="hidden" asp-for="LivreId" />
-    <div class="mb-3">
-        <label asp-for="Code" class="form-label"></label>
-        <input asp-for="Code" class="form-control" placeholder="Exemple : EX-001" />
-        <span asp-validation-for="Code" class="text-danger"></span>
-    </div>
-    <button type="submit" class="btn btn-primary">Enregistrer</button>
+@if (User.IsInRole(Roles.Bibliothecaire))
+{
+    <h2 class="h4">Ajouter un exemplaire</h2>
+    <form asp-action="Ajouter" method="post" class="panneau formulaire">
+        <input type="hidden" asp-for="LivreId" />
+        <div class="mb-3">
+            <label asp-for="Code" class="form-label"></label>
+            <input asp-for="Code" class="form-control" placeholder="Exemple : EX-001" />
+            <span asp-validation-for="Code" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+        <a asp-controller="Livres" asp-action="Index" class="btn btn-outline-secondary">Retour aux livres</a>
+    </form>
+}
+else
+{
     <a asp-controller="Livres" asp-action="Index" class="btn btn-outline-secondary">Retour aux livres</a>
-</form>
+}
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

@@ -58,20 +58,7 @@ else
                         <td>@emprunt.Etudiant!.Nom @emprunt.Etudiant.Prenom</td>
                         <td>@emprunt.DateEmprunt.ToString("dd/MM/yyyy")</td>
                         <td class="date-limite">@emprunt.DateLimite.ToString("dd/MM/yyyy")</td>
-                        <td>
-                            @if (emprunt.DateRetour != null)
-                            {
-                                <span class="etat etat-rendu">Rendu le @emprunt.DateRetour.Value.ToString("dd/MM/yyyy")</span>
-                            }
-                            else if (emprunt.EnRetard)
-                            {
-                                <span class="etat etat-retard">En retard</span>
-                            }
-                            else
-                            {
-                                <span class="etat etat-cours">En cours</span>
-                            }
-                        </td>
+                        <td><partial name="_Etat" model="emprunt" /></td>
                         <td>
                             @if (emprunt.DateRetour == null)
                             {

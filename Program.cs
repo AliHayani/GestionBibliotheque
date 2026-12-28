@@ -1,4 +1,5 @@
 using GestionBibliotheque.Data;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -9,6 +10,24 @@ builder.Services.AddControllersWithViews(options =>
         (valeur, champ) => $"La valeur « {valeur} » n'est pas valide pour {champ}."));
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+// Les comptes et les rôles (Identity). Règle simple : 8 caractères minimum.
+builder.Services.AddIdentity<IdentityUser, IdentityRole>(options =>
+{
+    options.Password.RequiredLength = 8;
+    options.Password.RequireDigit = false;
+    options.Password.RequireLowercase = false;
+    options.Password.RequireUppercase = false;
+    options.Password.RequireNonAlphanumeric = false;
+    // Le nom du compte est l'e-mail, déjà vérifié par le formulaire.
+    options.User.AllowedUserNameCharacters = "";
+})
+    .AddEntityFrameworkStores<ApplicationDbContext>();
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.LoginPath = "/Compte/Connexion";
+    options.AccessDeniedPath = "/Compte/Refuse";
+});
 
 var app = builder.Build();
 
@@ -25,7 +44,8 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
 
-app.UseAuthorization();
+app.UseAuthentication(); // Qui es-tu ?
+app.UseAuthorization();  // As-tu le droit ?
 
 app.MapStaticAssets();
 
@@ -34,5 +54,7 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
+
+await ComptesInitiaux.Creer(app);
 
 app.Run();

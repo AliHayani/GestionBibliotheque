@@ -1,9 +1,12 @@
 using GestionBibliotheque.Models;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace GestionBibliotheque.Data;
 
-public class ApplicationDbContext : DbContext
+// IdentityDbContext ajoute les tables des comptes et des rôles.
+public class ApplicationDbContext : IdentityDbContext<IdentityUser>
 {
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
         : base(options) { }
@@ -15,6 +18,8 @@ public class ApplicationDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        base.OnModelCreating(modelBuilder); // les tables d'Identity
+
         // La base refuse les doublons.
         modelBuilder.Entity<Livre>().HasIndex(l => l.Isbn).IsUnique();
         modelBuilder.Entity<Exemplaire>().HasIndex(e => e.Code).IsUnique();

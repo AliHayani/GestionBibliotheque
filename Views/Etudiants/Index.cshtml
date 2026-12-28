@@ -40,6 +40,7 @@
                             <th scope="col">Nom</th>
                             <th scope="col">Prénom</th>
                             <th scope="col">E-mail</th>
+                            <th scope="col">Compte</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -59,10 +60,15 @@
                                         <a href="mailto:@etudiant.Email">@etudiant.Email</a>
                                     }
                                 </td>
+                                <td>
+                                    <form asp-action="NouveauMotDePasse" asp-route-id="@etudiant.Id" method="post" onsubmit="return confirm('Donner un nouveau mot de passe ? L\'ancien ne marchera plus.')">
+                                        <button type="submit" class="btn btn-sm btn-outline-secondary">Nouveau mot de passe</button>
+                                    </form>
+                                </td>
                             </tr>
                         }
                         <tr data-empty-state hidden>
-                            <td colspan="3">Aucun étudiant trouvé</td>
+                            <td colspan="4">Aucun étudiant trouvé</td>
                         </tr>
                     </tbody>
                 </table>

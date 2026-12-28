@@ -40,14 +40,25 @@
         <strong>Catalogue de livres</strong>
         <span><b>@nbLivres</b> @(nbLivres > 1 ? "livres" : "livre")</span>
     </a>
-    <a asp-controller="Etudiants" asp-action="Index">
-        <svg class="icone" aria-hidden="true"><use href="#i-etudiants" /></svg>
-        <strong>Étudiants</strong>
-        <span><b>@nbEtudiants</b> @(nbEtudiants > 1 ? "inscrits" : "inscrit")</span>
-    </a>
-    <a asp-controller="Emprunts" asp-action="Index">
-        <svg class="icone" aria-hidden="true"><use href="#i-emprunts" /></svg>
-        <strong>Suivi des emprunts</strong>
-        <span><b>@nbEnCours</b> @(nbEnCours > 1 ? "livres à rendre" : "livre à rendre")</span>
-    </a>
+    @if (User.IsInRole(Roles.Bibliothecaire))
+    {
+        <a asp-controller="Etudiants" asp-action="Index">
+            <svg class="icone" aria-hidden="true"><use href="#i-etudiants" /></svg>
+            <strong>Étudiants</strong>
+            <span><b>@nbEtudiants</b> @(nbEtudiants > 1 ? "inscrits" : "inscrit")</span>
+        </a>
+        <a asp-controller="Emprunts" asp-action="Index">
+            <svg class="icone" aria-hidden="true"><use href="#i-emprunts" /></svg>
+            <strong>Suivi des emprunts</strong>
+            <span><b>@nbEnCours</b> @(nbEnCours > 1 ? "livres à rendre" : "livre à rendre")</span>
+        </a>
+    }
+    else
+    {
+        <a asp-controller="MesEmprunts" asp-action="Index">
+            <svg class="icone" aria-hidden="true"><use href="#i-emprunts" /></svg>
+            <strong>Mes emprunts</strong>
+            <span><b>@nbEnCours</b> @(nbEnCours > 1 ? "livres à rendre" : "livre à rendre")</span>
+        </a>
+    }
 </nav>

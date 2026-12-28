@@ -16,9 +16,13 @@ Le but est que l'étudiant sache expliquer tout le code au professeur.
 ## Structure
 - `Models/` : `Livre`, `Categorie` (enum), `Exemplaire`, `Etudiant`, `Emprunt`
 - `Data/ApplicationDbContext.cs` : tables, index uniques, règles de suppression
-- `Controllers/` : `Livres`, `Exemplaires`, `Etudiants`, `Emprunts`, `Home`
+- `Data/Roles.cs` : noms des deux rôles ; `Data/ComptesInitiaux.cs` : crée les rôles et le premier
+  bibliothécaire au démarrage
+- `Controllers/` : `Livres`, `Exemplaires`, `Etudiants`, `Emprunts`, `Home`, `Compte` (connexion,
+  mot de passe), `MesEmprunts` (étudiant)
 - `Views/` : pages Razor ; `Livres/_ChampsLivre.cshtml` est partagée par Ajouter et Modifier
-- `Migrations/` : `InitialCreate`, `AjoutEmprunts`, `AjoutImageLivre`, `AjoutProlongation`
+- `Migrations/` : `InitialCreate`, `AjoutEmprunts`, `AjoutImageLivre`, `AjoutProlongation`,
+  `AjoutIdentity`
 - `wwwroot/js/site.js` : filtres, vue grille ou tableau, aperçu d'un livre
 - `wwwroot/images/couvertures/` : images ajoutées par le formulaire (pas sur GitHub, comme la base :
   à copier à la main avec elle)
@@ -45,6 +49,14 @@ Ouvrir ensuite http://localhost:5025. Dans Visual Studio : `Update-Database` dan
 Package Manager Console, puis `F5`. La base créée est vide :
 exécuter `donnees-bibliotheque.sql` (dans SSMS) pour ajouter les données d'exemple.
 
+## Premier bibliothécaire
+Une fois par PC, choisir son mot de passe (8 caractères minimum), puis relancer le site :
+```powershell
+dotnet user-secrets set "Bibliothecaire:MotDePasse" (Read-Host "Mot de passe")
+```
+Compte : `bibliothecaire@example.com`. Le mot de passe reste sur le PC, jamais dans le code ni sur
+GitHub. Il sert seulement à créer le compte : ensuite, utiliser « Changer mon mot de passe ».
+
 ## Tester
 Aucun test automatique. Vérifier avec `dotnet build`, puis à la main : ajouter un livre,
 un exemplaire et un étudiant, faire un emprunt, puis enregistrer le retour.
@@ -52,6 +64,7 @@ un exemplaire et un étudiant, faire un emprunt, puis enregistrer le retour.
 ## Variables d'environnement
 Aucune n'est obligatoire.
 - `ASPNETCORE_ENVIRONMENT` : déjà définie dans `Properties/launchSettings.json`
+- `Bibliothecaire__MotDePasse` : facultative, remplace le secret `Bibliothecaire:MotDePasse`
 - `ConnectionStrings__DefaultConnection` : facultative, remplace la connexion à la base
 
 ## Fait
@@ -64,25 +77,25 @@ Aucune n'est obligatoire.
   prolongation de 7 jours si l'emprunt n'est ni rendu ni en retard (`PeutProlonger` dans `Emprunt.cs`)
 - Lien « En retard seulement » : `/Emprunts?retard=true`
 - Un livre déjà emprunté ne peut pas être supprimé
+- Connexion (Identity) : sans compte, on voit seulement la page de connexion. Le bibliothécaire gère
+  tout ; l'étudiant consulte les livres et « Mes emprunts ». Compte bloqué 5 minutes après 5 erreurs
+- Le compte étudiant est créé avec l'étudiant, avec un mot de passe provisoire affiché une seule fois.
+  « Nouveau mot de passe » (liste des étudiants) crée le compte s'il manque, sinon remplace le mot de
+  passe. L'étudiant et son compte sont reliés par l'e-mail
 
 ## En cours
 Entraînement à l'oral, une petite question à la fois, avec une note à copier après chaque réponse
-(la dernière est la note 15). Vus : ajout d'un livre, `return`, retard, GET et POST, d'où vient
-`_context`. Prochaine question : traduire `_context.Etudiants.Find(2)` et
-`_context.Emprunts.Add(emprunt)`. Ensuite, commencer le point 1 ci-dessous.
+(la dernière est la note 25). Vus : ajout d'un livre, `return`, retard, GET et POST, `_context`,
+rôle du modèle, de la vue et du contrôleur. À revoir : quand faut-il une migration ? La connexion.
 
 ## À faire, dans l'ordre (objectif : fini le vendredi 1er janvier)
-1. Identity avec deux rôles : bibliothécaire et étudiant (consultation seulement, « Mes
-   emprunts »). Le bibliothécaire crée les comptes avec un mot de passe provisoire ;
-   « Changer mon mot de passe » toujours visible. Premier bibliothécaire créé au démarrage,
-   sans écrire son mot de passe dans le code. Pages faites à la main, en français.
-2. Quelques tests des règles d'emprunt
-3. S'il reste du temps : exemplaires perdus ou abîmés (clôture l'emprunt)
+1. Quelques tests des règles d'emprunt
+2. S'il reste du temps : exemplaires perdus ou abîmés (clôture l'emprunt)
 
 Hors projet : réservations, amendes, e-mails.
 
 ## Limites connues
-- Pas de connexion : n'importe qui peut tout modifier
+- Le mot de passe provisoire n'est pas obligatoirement changé à la première connexion
 - Un étudiant ou un exemplaire ne peut être ni modifié ni supprimé
 - Sur téléphone, les tableaux des étudiants et des emprunts défilent vers la droite
 - Les couvertures cherchées avec l'ISBN demandent Internet

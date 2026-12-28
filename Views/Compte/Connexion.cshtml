@@ -1,0 +1,26 @@
+@model ConnexionViewModel
+@{
+    ViewData["Title"] = "Connexion";
+}
+
+<h1>Connexion</h1>
+
+<form asp-action="Connexion" asp-route-returnUrl="@Context.Request.Query["ReturnUrl"]" method="post" class="panneau formulaire">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" type="email" class="form-control" autocomplete="username" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="MotDePasse" class="form-label"></label>
+        <input asp-for="MotDePasse" class="form-control" autocomplete="current-password" />
+        <span asp-validation-for="MotDePasse" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Se connecter</button>
+    <p class="form-text mt-3 mb-0">Mot de passe oublié ? Demandez-en un nouveau au bibliothécaire.</p>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

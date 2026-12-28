@@ -1,0 +1,13 @@
+@model Emprunt
+@if (Model.DateRetour != null)
+{
+    <span class="etat etat-rendu">Rendu le @Model.DateRetour.Value.ToString("dd/MM/yyyy")</span>
+}
+else if (Model.EnRetard)
+{
+    <span class="etat etat-retard">En retard</span>
+}
+else
+{
+    <span class="etat etat-cours">En cours</span>
+}

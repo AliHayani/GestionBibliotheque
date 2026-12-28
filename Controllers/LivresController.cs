@@ -1,10 +1,12 @@
 using GestionBibliotheque.Data;
 using GestionBibliotheque.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace GestionBibliotheque.Controllers;
 
+[Authorize]
 public class LivresController : Controller
 {
     private readonly ApplicationDbContext _context;
@@ -32,6 +34,7 @@ public class LivresController : Controller
     }
 
     // GET : /Livres/Ajouter (affiche le formulaire vide)
+    [Authorize(Roles = Roles.Bibliothecaire)]
     [HttpGet]
     public IActionResult Ajouter()
     {
@@ -39,6 +42,7 @@ public class LivresController : Controller
     }
 
     // POST : /Livres/Ajouter (reçoit le formulaire rempli)
+    [Authorize(Roles = Roles.Bibliothecaire)]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public IActionResult Ajouter([Bind("Titre,Auteur,Isbn,Categorie,Annee")] Livre livre, IFormFile? fichier)
@@ -74,6 +78,7 @@ public class LivresController : Controller
     }
 
     // GET : /Livres/Modifier/5 (affiche le formulaire déjà rempli)
+    [Authorize(Roles = Roles.Bibliothecaire)]
     [HttpGet]
     public IActionResult Modifier(int id)
     {
@@ -87,6 +92,7 @@ public class LivresController : Controller
     }
 
     // POST : /Livres/Modifier/5 (enregistre les changements)
+    [Authorize(Roles = Roles.Bibliothecaire)]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public IActionResult Modifier([Bind("Id,Titre,Auteur,Isbn,Categorie,Annee")] Livre livre, IFormFile? fichier)
@@ -141,6 +147,7 @@ public class LivresController : Controller
     }
 
     // GET : /Livres/Supprimer/5 (demande une confirmation)
+    [Authorize(Roles = Roles.Bibliothecaire)]
     [HttpGet]
     public IActionResult Supprimer(int id)
     {
@@ -155,6 +162,7 @@ public class LivresController : Controller
 
     // POST : /Livres/Supprimer/5 (supprime vraiment)
     // Le nom C# est différent car deux méthodes ne peuvent pas avoir le même nom et les mêmes paramètres.
+    [Authorize(Roles = Roles.Bibliothecaire)]
     [HttpPost]
     [ActionName("Supprimer")]
     [ValidateAntiForgeryToken]
