@@ -1,6 +1,7 @@
 using GestionBibliotheque.Data;
 using GestionBibliotheque.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace GestionBibliotheque.Controllers;
 
@@ -42,7 +43,16 @@ public class EtudiantsController : Controller
         }
 
         _context.Etudiants.Add(etudiant);
-        _context.SaveChanges();
+        try
+        {
+            _context.SaveChanges();
+        }
+        catch (DbUpdateException)
+        {
+            // Deux envois en même temps : l'index unique de la base refuse le deuxième.
+            ModelState.AddModelError("Email", "Un étudiant avec cet e-mail existe déjà.");
+            return View(etudiant);
+        }
 
         TempData["Message"] = "L'étudiant a été ajouté.";
         return RedirectToAction("Index");
