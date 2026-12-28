@@ -1,6 +1,7 @@
 using GestionBibliotheque.Data;
 using GestionBibliotheque.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace GestionBibliotheque.Controllers;
 
@@ -51,7 +52,16 @@ public class LivresController : Controller
         }
 
         _context.Livres.Add(livre);
-        _context.SaveChanges();
+        try
+        {
+            _context.SaveChanges();
+        }
+        catch (DbUpdateException)
+        {
+            // Deux envois en même temps : l'index unique de la base refuse le deuxième.
+            ModelState.AddModelError("Isbn", "Un livre avec cet ISBN existe déjà.");
+            return View(livre);
+        }
 
         TempData["Message"] = "Le livre a été ajouté.";
         return RedirectToAction("Index");

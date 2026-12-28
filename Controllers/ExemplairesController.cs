@@ -1,6 +1,7 @@
 using GestionBibliotheque.Data;
 using GestionBibliotheque.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace GestionBibliotheque.Controllers;
 
@@ -36,7 +37,16 @@ public class ExemplairesController : Controller
         }
 
         _context.Exemplaires.Add(exemplaire);
-        _context.SaveChanges();
+        try
+        {
+            _context.SaveChanges();
+        }
+        catch (DbUpdateException)
+        {
+            // Deux envois en même temps : l'index unique de la base refuse le deuxième.
+            ModelState.AddModelError("Code", "Un exemplaire avec ce code existe déjà.");
+            return AfficherPage(exemplaire);
+        }
 
         TempData["Message"] = "L'exemplaire a été ajouté.";
         return RedirectToAction("Index", new { livreId = exemplaire.LivreId });

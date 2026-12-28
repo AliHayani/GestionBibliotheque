@@ -58,7 +58,17 @@ public class EmpruntsController : Controller
         emprunt.DateEmprunt = DateTime.Today;
         emprunt.DateLimite = DateTime.Today.AddDays(Emprunt.DureeEnJours);
         _context.Emprunts.Add(emprunt);
-        _context.SaveChanges();
+        try
+        {
+            _context.SaveChanges();
+        }
+        catch (DbUpdateException)
+        {
+            // Deux envois en même temps : l'index unique de la base refuse le deuxième.
+            ModelState.AddModelError("ExemplaireId", "Cet exemplaire n'est pas disponible.");
+            RemplirListes();
+            return View(emprunt);
+        }
 
         TempData["Message"] = "L'emprunt a été enregistré.";
         return RedirectToAction("Index");
@@ -96,7 +106,7 @@ public class EmpruntsController : Controller
     private void RemplirListes()
     {
         ViewBag.Etudiants = _context.Etudiants.OrderBy(e => e.Nom).ThenBy(e => e.Prenom)
-            .Select(e => new SelectListItem(e.Nom + " " + e.Prenom, e.Id.ToString())).ToList();
+            .Select(e => new SelectListItem(e.Nom + " " + e.Prenom + " (" + e.Email + ")", e.Id.ToString())).ToList();
         ViewBag.Exemplaires = ExemplairesDisponibles().OrderBy(x => x.Livre!.Titre).ThenBy(x => x.Code)
             .Select(x => new SelectListItem(x.Livre!.Titre + " (" + x.Code + ")", x.Id.ToString())).ToList();
     }
