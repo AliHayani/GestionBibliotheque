@@ -20,7 +20,7 @@
 }
 else
 {
-    <table class="table table-striped">
+    <table class="table panneau">
         <thead>
             <tr>
                 <th scope="col">Code</th>
@@ -32,7 +32,7 @@ else
             {
                 <tr>
                     <td>@exemplaire.Code</td>
-                    <td>@(idsEmpruntes.Contains(exemplaire.Id) ? "Emprunté" : "Disponible")</td>
+                    <td><span class="etat @(idsEmpruntes.Contains(exemplaire.Id) ? "etat-cours" : "etat-rendu")">@(idsEmpruntes.Contains(exemplaire.Id) ? "Emprunté" : "Disponible")</span></td>
                 </tr>
             }
         </tbody>
@@ -40,7 +40,7 @@ else
 }
 
 <h2 class="h4">Ajouter un exemplaire</h2>
-<form asp-action="Ajouter" method="post" class="col-md-6">
+<form asp-action="Ajouter" method="post" class="panneau formulaire">
     <input type="hidden" asp-for="LivreId" />
     <div class="mb-3">
         <label asp-for="Code" class="form-label"></label>
@@ -48,7 +48,7 @@ else
         <span asp-validation-for="Code" class="text-danger"></span>
     </div>
     <button type="submit" class="btn btn-primary">Enregistrer</button>
-    <a asp-controller="Livres" asp-action="Index" class="btn btn-secondary">Retour aux livres</a>
+    <a asp-controller="Livres" asp-action="Index" class="btn btn-outline-secondary">Retour aux livres</a>
 </form>
 
 @section Scripts {

@@ -1,9 +1,22 @@
 @model List<Livre>
 @{
     ViewData["Title"] = "Liste des livres";
+
+    string OpenLibrary(string isbn) => $"https://covers.openlibrary.org/b/isbn/{isbn}-L.jpg?default=false";
+
+    // Amazon range ses couvertures par ISBN-10 : les 9 chiffres du milieu de l'ISBN-13 et une clé recalculée.
+    string Amazon(string isbn)
+    {
+        var chiffres = isbn.Length == 13 ? isbn.Substring(3, 9) : isbn[..9];
+        var cle = (11 - chiffres.Select((c, i) => (10 - i) * (c - '0')).Sum() % 11) % 11;
+        return $"https://images-na.ssl-images-amazon.com/images/P/{chiffres}{(cle == 10 ? "X" : cle)}.01.LZZZZZZZ.jpg";
+    }
 }
 
-<h1>Liste des livres</h1>
+<div class="page-titre">
+    <h1>Liste des livres</h1>
+    <a class="btn btn-primary" asp-action="Ajouter"><svg class="icone" aria-hidden="true"><use href="#i-plus" /></svg>Ajouter un livre</a>
+</div>
 
 @if (TempData["Message"] != null)
 {
@@ -15,51 +28,89 @@
     <div class="alert alert-danger" role="alert">@TempData["Erreur"]</div>
 }
 
-<p><a class="btn btn-primary" asp-action="Ajouter">Ajouter un livre</a></p>
+<div class="outils">
+    <form asp-action="Index" method="get" role="search" id="recherche-livres">
+        <label class="champ-recherche">
+            <span class="visually-hidden">Rechercher par titre, auteur ou ISBN</span>
+            <svg class="icone" aria-hidden="true"><use href="#i-recherche" /></svg>
+            <input type="search" autocomplete="off" name="recherche" value="@ViewData["Recherche"]" class="form-control" placeholder="Titre, auteur ou ISBN" />
+        </label>
+    </form>
 
-<form asp-action="Index" method="get" class="row g-2 mb-3">
-    <div class="col-md-4">
-        <input type="search" name="recherche" value="@ViewData["Recherche"]" class="form-control"
-               placeholder="Titre ou auteur" aria-label="Rechercher par titre ou auteur" />
+    <div class="choix-vue" role="group" aria-label="Affichage">
+        <button type="button" data-vue="grille" aria-pressed="true"><svg class="icone" aria-hidden="true"><use href="#i-grille" /></svg>Grille</button>
+        <button type="button" data-vue="tableau" aria-pressed="false"><svg class="icone" aria-hidden="true"><use href="#i-tableau" /></svg>Tableau</button>
     </div>
-    <div class="col-auto">
-        <button type="submit" class="btn btn-secondary">Rechercher</button>
-    </div>
-</form>
+</div>
 
-@if (Model.Count == 0)
-{
-    <p>Aucun livre trouvé.</p>
-}
-else
-{
-    <table class="table table-striped">
-        <thead>
-            <tr>
-                <th scope="col">Titre</th>
-                <th scope="col">Auteur</th>
-                <th scope="col">ISBN</th>
-                <th scope="col">Catégorie</th>
-                <th scope="col">Année</th>
-                <th scope="col">Actions</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var livre in Model)
-            {
-                <tr>
-                    <td>@livre.Titre</td>
-                    <td>@livre.Auteur</td>
-                    <td>@livre.Isbn</td>
-                    <td>@Html.DisplayFor(m => livre.Categorie)</td>
-                    <td>@livre.Annee</td>
-                    <td>
-                        <a asp-controller="Exemplaires" asp-action="Index" asp-route-livreId="@livre.Id">Exemplaires</a> |
-                        <a asp-action="Modifier" asp-route-id="@livre.Id">Modifier</a> |
-                        <a asp-action="Supprimer" asp-route-id="@livre.Id">Supprimer</a>
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
-}
+<div class="categories" role="group" aria-label="Catégorie">
+    <button type="button" data-categorie="" aria-pressed="true">Tous</button>
+    @foreach (var categorie in Html.GetEnumSelectList<Categorie>())
+    {
+        <button type="button" class="cat-@categorie.Value" data-categorie="@categorie.Value" aria-pressed="false">@categorie.Text</button>
+    }
+</div>
+
+<p id="nb-livres" class="compteur" role="status">@Model.Count @(Model.Count > 1 ? "livres" : "livre")</p>
+
+@* Une seule liste pour les deux affichages : le CSS la montre en grille ou en tableau. *@
+<div id="livres" class="livres" data-vue="grille">
+    <div class="livres-entete" aria-hidden="true">
+        <span></span><span>Titre</span><span>Auteur</span><span>ISBN</span><span>Catégorie</span><span>Année</span><span>Actions</span>
+    </div>
+    @foreach (var livre in Model)
+    {
+        // Les adresses à essayer, dans l'ordre. Un ISBN en 979 n'a pas d'ISBN-10, donc pas d'image chez Amazon.
+        var sources = new List<string>();
+        if (livre.Image != null) { sources.Add(Url.Content("~/images/couvertures/" + livre.Image)); }
+        if (!livre.Isbn.StartsWith("979")) { sources.Add(Amazon(livre.Isbn)); }
+        sources.Add(OpenLibrary(livre.Isbn));
+
+        <article class="livre cat-@((int?)livre.Categorie)" data-categorie="@((int?)livre.Categorie)"
+                 data-recherche="@livre.Titre @livre.Auteur @livre.Isbn">
+            <div class="couverture" aria-hidden="true">
+                <div class="volume">
+                    <span class="couverture-titre">@livre.Titre</span>
+                    <span class="couverture-auteur">@livre.Auteur</span>
+                    @* Si une image échoue, on essaie la suivante. À la fin, il reste la couverture dessinée. Amazon renvoie une image de 1 pixel s'il ne connaît pas le livre. *@
+                    <img src="@sources[0]" data-secours="@string.Join(' ', sources.Skip(1))"
+                         alt="" loading="lazy" onload="if (this.naturalWidth < 2) this.onerror(); else this.parentElement.classList.add('chargee')"
+                         onerror="const suite = this.dataset.secours.split(' '); this.dataset.secours = suite.slice(1).join(' '); if (suite[0]) this.src = suite[0]; else this.remove()" />
+                </div>
+            </div>
+            <h2 class="livre-titre"><button type="button" data-bs-toggle="modal" data-bs-target="#apercu">@livre.Titre</button></h2>
+            <p class="livre-auteur">@livre.Auteur</p>
+            <p class="livre-isbn">@livre.Isbn</p>
+            <p class="livre-categorie">@Html.DisplayFor(m => livre.Categorie)</p>
+            <p class="livre-annee">@livre.Annee</p>
+            <div class="livre-actions">
+                <a asp-controller="Exemplaires" asp-action="Index" asp-route-livreId="@livre.Id">Exemplaires</a>
+                <a asp-action="Modifier" asp-route-id="@livre.Id">Modifier</a>
+                <a class="lien-danger" asp-action="Supprimer" asp-route-id="@livre.Id">Supprimer</a>
+            </div>
+        </article>
+    }
+</div>
+
+<p id="aucun-livre" class="vide" hidden="@(Model.Count > 0)">Aucun livre trouvé</p>
+
+<div class="modal fade" id="apercu" tabindex="-1" aria-labelledby="apercu-titre" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+            <div class="apercu">
+                <div data-apercu="couverture"></div>
+                <div>
+                    <h2 id="apercu-titre" data-apercu="titre"></h2>
+                    <p class="apercu-auteur" data-apercu="auteur"></p>
+                    <dl>
+                        <dt>ISBN</dt><dd data-apercu="isbn"></dd>
+                        <dt>Catégorie</dt><dd data-apercu="categorie"></dd>
+                        <dt>Année</dt><dd data-apercu="annee"></dd>
+                    </dl>
+                    <div class="apercu-actions" data-apercu="actions"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -8,7 +8,7 @@
 <p>Voulez-vous vraiment supprimer <strong>@Model.Titre</strong> de @Model.Auteur ?</p>
 <p>Ses exemplaires seront aussi supprimés.</p>
 
-<form asp-action="Supprimer" asp-route-id="@Model.Id" method="post">
+<form asp-action="Supprimer" asp-route-id="@Model.Id" method="post" class="mt-4">
     <button type="submit" class="btn btn-danger">Supprimer</button>
-    <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+    <a asp-action="Index" class="btn btn-outline-secondary">Annuler</a>
 </form>

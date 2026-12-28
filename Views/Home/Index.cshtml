@@ -1,9 +1,53 @@
+@model List<Livre>
 @{
     ViewData["Title"] = "Accueil";
+    int nbLivres = ViewBag.NbLivres, nbEtudiants = ViewBag.NbEtudiants, nbEnCours = ViewBag.NbEnCours;
 }
 
-<div class="text-center">
-    <h1 class="display-4">Bibliothèque EMSI</h1>
-    <p>Gestion des livres et des emprunts.</p>
-    <a class="btn btn-primary" asp-controller="Livres" asp-action="Index">Voir les livres</a>
-</div>
+<section class="accueil">
+    <div>
+        <h1>Bibliothèque EMSI</h1>
+        <p class="accueil-texte">Gestion des livres et des emprunts</p>
+
+        <form asp-controller="Livres" asp-action="Index" method="get" role="search" class="accueil-recherche">
+            <label class="champ-recherche">
+                <span class="visually-hidden">Rechercher un livre par titre, auteur ou ISBN</span>
+                <svg class="icone" aria-hidden="true"><use href="#i-recherche" /></svg>
+                <input type="search" autocomplete="off" name="recherche" class="form-control" placeholder="Titre, auteur ou ISBN" />
+            </label>
+            <button type="submit" class="btn btn-primary">Rechercher</button>
+        </form>
+        <a class="lien-fleche" asp-controller="Livres" asp-action="Index">Voir les livres</a>
+    </div>
+
+    @if (Model.Count > 0)
+    {
+        <ul class="etagere" aria-label="Derniers livres ajoutés">
+            @foreach (var livre in Model)
+            {
+                <li>
+                    <a class="dos cat-@((int?)livre.Categorie)" asp-controller="Livres" asp-action="Index"
+                       asp-route-recherche="@livre.Isbn" title="@livre.Titre"><span>@livre.Titre</span></a>
+                </li>
+            }
+        </ul>
+    }
+</section>
+
+<nav class="acces" aria-label="Accès rapide">
+    <a asp-controller="Livres" asp-action="Index">
+        <svg class="icone" aria-hidden="true"><use href="#i-livre" /></svg>
+        <strong>Catalogue de livres</strong>
+        <span><b>@nbLivres</b> @(nbLivres > 1 ? "livres" : "livre")</span>
+    </a>
+    <a asp-controller="Etudiants" asp-action="Index">
+        <svg class="icone" aria-hidden="true"><use href="#i-etudiants" /></svg>
+        <strong>Étudiants</strong>
+        <span><b>@nbEtudiants</b> @(nbEtudiants > 1 ? "inscrits" : "inscrit")</span>
+    </a>
+    <a asp-controller="Emprunts" asp-action="Index">
+        <svg class="icone" aria-hidden="true"><use href="#i-emprunts" /></svg>
+        <strong>Suivi des emprunts</strong>
+        <span><b>@nbEnCours</b> @(nbEnCours > 1 ? "livres à rendre" : "livre à rendre")</span>
+    </a>
+</nav>

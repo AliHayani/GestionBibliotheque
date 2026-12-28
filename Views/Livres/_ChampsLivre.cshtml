@@ -27,3 +27,19 @@
     <input asp-for="Annee" class="form-control" />
     <span asp-validation-for="Annee" class="text-danger"></span>
 </div>
+<div class="mb-3">
+    <label asp-for="Image" for="fichier" class="form-label"></label>
+    @if (Model?.Image != null)
+    {
+        <img src="~/images/couvertures/@Model.Image" alt="Couverture actuelle" class="couverture-actuelle" />
+    }
+    <input type="file" id="fichier" name="fichier" accept=".jpg,.jpeg,.png,.webp" class="form-control" aria-describedby="aide-image"
+           onchange="if (this.files[0]?.size > 2 * 1024 * 1024) { alert('L\'image ne doit pas dépasser 2 Mo.'); this.value = ''; }" />
+    <div id="aide-image" class="form-text">JPG, PNG ou WEBP, 2 Mo maximum. Sans image, la couverture est cherchée avec l'ISBN.</div>
+    <span asp-validation-for="Image" class="text-danger"></span>
+    @* Après une erreur, le navigateur ne garde pas le fichier choisi. *@
+    @if (Context.Request.HasFormContentType && Context.Request.Form.Files.Count > 0)
+    {
+        <span class="text-danger">Choisissez à nouveau votre image.</span>
+    }
+</div>

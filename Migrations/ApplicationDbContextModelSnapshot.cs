@@ -16,7 +16,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261226220351_AjoutEmprunts";
+    public override string LastMigrationId => "20261228094428_AjoutImageLivre";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -136,6 +136,10 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<int>("Categorie")
                     .HasColumnType("int");
+
+                b.Property<string>("Image")
+                    .HasMaxLength(100)
+                    .HasColumnType("nvarchar(100)");
 
                 b.Property<string>("Isbn")
                     .IsRequired()

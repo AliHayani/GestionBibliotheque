@@ -21,6 +21,8 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+// Pour les images ajoutées pendant que le site tourne : MapStaticAssets connaît seulement les fichiers présents à la compilation.
+app.UseStaticFiles();
 app.UseRouting();
 
 app.UseAuthorization();

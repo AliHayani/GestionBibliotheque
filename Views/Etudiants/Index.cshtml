@@ -1,40 +1,72 @@
 @model List<Etudiant>
 @{
     ViewData["Title"] = "Liste des étudiants";
+
+    // Le même nom donne toujours la même teinte, de 0 à 7. GetHashCode changerait à chaque démarrage du site.
+    int Teinte(Etudiant e) => $"{e.Prenom} {e.Nom}".Aggregate(0, (total, lettre) => (total * 31 + lettre) % 9973) % 8;
 }
 
-<h1>Liste des étudiants</h1>
+<div class="students-page">
+    <div class="page-titre">
+        <h1>Liste des étudiants</h1>
+        <a class="btn btn-primary" asp-action="Ajouter"><svg class="icone" aria-hidden="true"><use href="#i-plus" /></svg>Ajouter un étudiant</a>
+    </div>
 
-@if (TempData["Message"] != null)
-{
-    <div class="alert alert-success" role="status">@TempData["Message"]</div>
-}
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-success" role="status">@TempData["Message"]</div>
+    }
 
-<p><a class="btn btn-primary" asp-action="Ajouter">Ajouter un étudiant</a></p>
+    @if (Model.Count == 0)
+    {
+        <p class="vide">Aucun étudiant inscrit</p>
+    }
+    else
+    {
+        <div class="outils">
+            <label class="champ-recherche">
+                <span class="visually-hidden">Rechercher un étudiant par nom, prénom ou e-mail</span>
+                <svg class="icone" aria-hidden="true"><use href="#i-recherche" /></svg>
+                <input type="search" autocomplete="off" id="recherche-etudiants" class="form-control" placeholder="Nom, prénom ou e-mail" />
+            </label>
+            <p id="nb-etudiants" class="students-count" role="status">@Model.Count @(Model.Count > 1 ? "étudiants" : "étudiant")</p>
+        </div>
 
-@if (Model.Count == 0)
-{
-    <p>Aucun étudiant pour le moment.</p>
-}
-else
-{
-    <table class="table table-striped">
-        <thead>
-            <tr>
-                <th scope="col">Nom</th>
-                <th scope="col">Prénom</th>
-                <th scope="col">E-mail</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var etudiant in Model)
-            {
-                <tr>
-                    <td>@etudiant.Nom</td>
-                    <td>@etudiant.Prenom</td>
-                    <td>@etudiant.Email</td>
-                </tr>
-            }
-        </tbody>
-    </table>
-}
+        <div class="panneau students-card">
+            <div class="table-responsive">
+                <table class="table students-table" id="etudiants">
+                    <thead>
+                        <tr>
+                            <th scope="col">Nom</th>
+                            <th scope="col">Prénom</th>
+                            <th scope="col">E-mail</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var etudiant in Model)
+                        {
+                            <tr data-student-row data-recherche="@etudiant.Nom @etudiant.Prenom @etudiant.Email">
+                                <td>
+                                    <span class="students-name">
+                                        <span class="students-avatar teinte-@Teinte(etudiant)" aria-hidden="true">@etudiant.Prenom[0]@etudiant.Nom[0]</span>
+                                        @etudiant.Nom
+                                    </span>
+                                </td>
+                                <td>@etudiant.Prenom</td>
+                                <td>
+                                    @if (!string.IsNullOrWhiteSpace(etudiant.Email))
+                                    {
+                                        <a href="mailto:@etudiant.Email">@etudiant.Email</a>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                        <tr data-empty-state hidden>
+                            <td colspan="3">Aucun étudiant trouvé</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>

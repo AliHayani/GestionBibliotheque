@@ -5,10 +5,10 @@
 
 <h1>Ajouter un livre</h1>
 
-<form asp-action="Ajouter" method="post" class="col-md-6">
+<form asp-action="Ajouter" method="post" enctype="multipart/form-data" class="panneau formulaire">
     <partial name="_ChampsLivre" />
     <button type="submit" class="btn btn-primary">Enregistrer</button>
-    <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+    <a asp-action="Index" class="btn btn-outline-secondary">Annuler</a>
 </form>
 
 @section Scripts {

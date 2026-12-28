@@ -1,53 +1,69 @@
-﻿<!DOCTYPE html>
+@{
+    var page = ViewContext.RouteData.Values["controller"]?.ToString();
+
+    // Le lien de la page ouverte est souligné. Les exemplaires font partie des livres.
+    string? Actif(string controleur) =>
+        page == controleur || (page == "Exemplaires" && controleur == "Livres") ? "page" : null;
+}
+<!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - GestionBibliotheque</title>
+    <meta name="theme-color" content="#ffffff" />
     <script type="importmap"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://images-na.ssl-images-amazon.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/GestionBibliotheque.styles.css" asp-append-version="true" />
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
+    <partial name="_Icones" />
+    <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+    <header class="entete">
+        <nav class="navbar navbar-expand-md" aria-label="Menu principal">
+            <div class="container">
                 <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Bibliothèque</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Ouvrir le menu">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                        aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
+                <div class="navbar-collapse collapse" id="menu">
+                    <ul class="navbar-nav ms-auto">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Accueil</a>
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index" aria-current="@Actif("Home")">
+                                <svg class="icone" aria-hidden="true"><use href="#i-accueil" /></svg>Accueil</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Livres" asp-action="Index">Livres</a>
+                            <a class="nav-link" asp-area="" asp-controller="Livres" asp-action="Index" aria-current="@Actif("Livres")">
+                                <svg class="icone" aria-hidden="true"><use href="#i-livre" /></svg>Livres</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Etudiants" asp-action="Index">Étudiants</a>
+                            <a class="nav-link" asp-area="" asp-controller="Etudiants" asp-action="Index" aria-current="@Actif("Etudiants")">
+                                <svg class="icone" aria-hidden="true"><use href="#i-etudiants" /></svg>Étudiants</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Emprunts" asp-action="Index">Emprunts</a>
+                            <a class="nav-link" asp-area="" asp-controller="Emprunts" asp-action="Index" aria-current="@Actif("Emprunts")">
+                                <svg class="icone" aria-hidden="true"><use href="#i-emprunts" /></svg>Emprunts</a>
                         </li>
                     </ul>
                 </div>
             </div>
         </nav>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - GestionBibliotheque
-        </div>
+    <main id="contenu" class="container">
+        @RenderBody()
+    </main>
+
+    <footer class="pied">
+        <div class="container">&copy; 2026 - GestionBibliotheque</div>
     </footer>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

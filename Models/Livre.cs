@@ -27,4 +27,9 @@ public class Livre
     [Range(1450, 2100, ErrorMessage = "L'année doit être entre 1450 et 2100.")]
     [Display(Name = "Année")]
     public int? Annee { get; set; }
+
+    // Le nom du fichier seulement : l'image est dans wwwroot/images/couvertures.
+    [StringLength(100)]
+    [Display(Name = "Image de couverture (facultative)")]
+    public string? Image { get; set; }
 }

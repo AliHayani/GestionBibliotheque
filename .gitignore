@@ -27,3 +27,6 @@ appsettings.*.local.json
 *.bak
 
 .claude/settings.local.json
+
+# Images ajoutées par le formulaire : elles vont avec la base locale
+wwwroot/images/couvertures/

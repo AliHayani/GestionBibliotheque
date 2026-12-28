@@ -5,7 +5,8 @@ Projet scolaire (4e année, EMSI), fait seul. **Date limite : lundi 4 janvier 20
 Le but est que l'étudiant sache expliquer tout le code au professeur.
 
 ## Façon de travailler
-- Répondre en français simple. Code et interface en français, style Bootstrap par défaut.
+- Répondre en français simple. Code et interface en français, Bootstrap avec un design
+  dans `wwwroot/css/site.css`. Le design est terminé : le professeur regarde surtout le C#.
 - Visual Studio est en anglais : donner les noms de menus en anglais.
 - N'utiliser que ce qui est vu en cours (MVC, EF Core Code First, injection de dépendances,
   Identity). Garder le code court et facile à expliquer.
@@ -17,7 +18,10 @@ Le but est que l'étudiant sache expliquer tout le code au professeur.
 - `Data/ApplicationDbContext.cs` : tables, index uniques, règles de suppression
 - `Controllers/` : `Livres`, `Exemplaires`, `Etudiants`, `Emprunts`, `Home`
 - `Views/` : pages Razor ; `Livres/_ChampsLivre.cshtml` est partagée par Ajouter et Modifier
-- `Migrations/` : `InitialCreate`, `AjoutEmprunts`
+- `Migrations/` : `InitialCreate`, `AjoutEmprunts`, `AjoutImageLivre`
+- `wwwroot/js/site.js` : filtres, vue grille ou tableau, aperçu d'un livre
+- `wwwroot/images/couvertures/` : images ajoutées par le formulaire (pas sur GitHub, comme la base :
+  à copier à la main avec elle)
 - `Program.cs` : services et routage ; `appsettings.json` : connexion à la base
 
 Un livre a plusieurs exemplaires. Un emprunt relie un étudiant à un exemplaire.
@@ -52,13 +56,17 @@ Aucune n'est obligatoire.
 
 ## Fait
 - Livres : ajouter, modifier, supprimer, rechercher (ISBN unique)
+- Image de couverture facultative (téléversement, module 7). Sans image, elle est cherchée avec
+  l'ISBN chez Amazon, puis Open Library ; sinon, une couverture dessinée en CSS
 - Exemplaires et étudiants : liste et ajout
 - Emprunts : enregistrement, date limite à 14 jours, retour, affichage du retard
 - Un livre déjà emprunté ne peut pas être supprimé
 
 ## En cours
-Entraînement à l'oral : les emprunts sont vus (clés, retard, retour, suppression). Revoir
-le retard, puis GET et POST. Ensuite, commencer le point 1 ci-dessous.
+Entraînement à l'oral, une petite question à la fois, avec une note à copier après chaque réponse
+(la dernière est la note 15). Vus : ajout d'un livre, `return`, retard, GET et POST, d'où vient
+`_context`. Prochaine question : traduire `_context.Etudiants.Find(2)` et
+`_context.Emprunts.Add(emprunt)`. Ensuite, commencer le point 1 ci-dessous.
 
 ## À faire, dans l'ordre
 1. 3 livres maximum, blocage en cas de retard, une prolongation de 7 jours (si pas en retard)
@@ -74,5 +82,7 @@ Hors projet : réservations, amendes, e-mails.
 ## Limites connues
 - Pas de connexion : n'importe qui peut tout modifier
 - Un étudiant ou un exemplaire ne peut être ni modifié ni supprimé
-- Sur téléphone, le tableau des livres dépasse à droite
+- Sur téléphone, les tableaux des étudiants et des emprunts défilent vers la droite
+- Les couvertures cherchées avec l'ISBN demandent Internet
+- Aucun test automatique pour les images (garder l'ancienne si on n'en envoie pas)
 - Nouvel emprunt : pas de message clair quand aucun exemplaire n'est disponible

@@ -6,7 +6,7 @@
 <h1>Nouvel emprunt</h1>
 <p>Le livre sera à rendre dans @Emprunt.DureeEnJours jours.</p>
 
-<form asp-action="Ajouter" method="post" class="col-md-6">
+<form asp-action="Ajouter" method="post" class="panneau formulaire">
     <div class="mb-3">
         <label asp-for="EtudiantId" class="form-label"></label>
         <select asp-for="EtudiantId" asp-items="ViewBag.Etudiants" class="form-select">
@@ -22,7 +22,7 @@
         <span asp-validation-for="ExemplaireId" class="text-danger"></span>
     </div>
     <button type="submit" class="btn btn-primary">Enregistrer</button>
-    <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+    <a asp-action="Index" class="btn btn-outline-secondary">Annuler</a>
 </form>
 
 @section Scripts {
