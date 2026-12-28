@@ -18,7 +18,7 @@ Le but est que l'étudiant sache expliquer tout le code au professeur.
 - `Data/ApplicationDbContext.cs` : tables, index uniques, règles de suppression
 - `Controllers/` : `Livres`, `Exemplaires`, `Etudiants`, `Emprunts`, `Home`
 - `Views/` : pages Razor ; `Livres/_ChampsLivre.cshtml` est partagée par Ajouter et Modifier
-- `Migrations/` : `InitialCreate`, `AjoutEmprunts`, `AjoutImageLivre`
+- `Migrations/` : `InitialCreate`, `AjoutEmprunts`, `AjoutImageLivre`, `AjoutProlongation`
 - `wwwroot/js/site.js` : filtres, vue grille ou tableau, aperçu d'un livre
 - `wwwroot/images/couvertures/` : images ajoutées par le formulaire (pas sur GitHub, comme la base :
   à copier à la main avec elle)
@@ -60,6 +60,9 @@ Aucune n'est obligatoire.
   l'ISBN chez Amazon, puis Open Library ; sinon, une couverture dessinée en CSS
 - Exemplaires et étudiants : liste et ajout
 - Emprunts : enregistrement, date limite à 14 jours, retour, affichage du retard
+- Règles (`EmpruntsController`) : 3 livres maximum, blocage si un livre est en retard, une seule
+  prolongation de 7 jours si l'emprunt n'est ni rendu ni en retard (`PeutProlonger` dans `Emprunt.cs`)
+- Lien « En retard seulement » : `/Emprunts?retard=true`
 - Un livre déjà emprunté ne peut pas être supprimé
 
 ## En cours
@@ -68,14 +71,13 @@ Entraînement à l'oral, une petite question à la fois, avec une note à copier
 `_context`. Prochaine question : traduire `_context.Etudiants.Find(2)` et
 `_context.Emprunts.Add(emprunt)`. Ensuite, commencer le point 1 ci-dessous.
 
-## À faire, dans l'ordre
-1. 3 livres maximum, blocage en cas de retard, une prolongation de 7 jours (si pas en retard)
-2. Page « Retards », exemplaires perdus ou abîmés (clôture l'emprunt)
-3. Identity avec deux rôles : bibliothécaire et étudiant (consultation seulement, « Mes
+## À faire, dans l'ordre (objectif : fini le vendredi 1er janvier)
+1. Identity avec deux rôles : bibliothécaire et étudiant (consultation seulement, « Mes
    emprunts »). Le bibliothécaire crée les comptes avec un mot de passe provisoire ;
    « Changer mon mot de passe » toujours visible. Premier bibliothécaire créé au démarrage,
-   sans écrire son mot de passe dans le code.
-4. Quelques tests des règles d'emprunt
+   sans écrire son mot de passe dans le code. Pages faites à la main, en français.
+2. Quelques tests des règles d'emprunt
+3. S'il reste du temps : exemplaires perdus ou abîmés (clôture l'emprunt)
 
 Hors projet : réservations, amendes, e-mails.
 

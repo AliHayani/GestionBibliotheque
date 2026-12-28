@@ -1,6 +1,7 @@
 @model List<Emprunt>
 @{
     ViewData["Title"] = "Liste des emprunts";
+    var retard = (bool)ViewData["Retard"]!;
 }
 
 <div class="page-titre">
@@ -13,9 +14,25 @@
     <div class="alert alert-success" role="status">@TempData["Message"]</div>
 }
 
+@if (TempData["Erreur"] != null)
+{
+    <div class="alert alert-danger" role="alert">@TempData["Erreur"]</div>
+}
+
+<p>
+    @if (retard)
+    {
+        <a asp-action="Index">Voir tous les emprunts</a>
+    }
+    else
+    {
+        <a asp-action="Index" asp-route-retard="true">En retard seulement</a>
+    }
+</p>
+
 @if (Model.Count == 0)
 {
-    <p class="vide">Aucun emprunt pour le moment</p>
+    <p class="vide">@(retard ? "Aucun emprunt en retard" : "Aucun emprunt pour le moment")</p>
 }
 else
 {
@@ -60,6 +77,12 @@ else
                             {
                                 <form asp-action="Retourner" asp-route-id="@emprunt.Id" method="post" onsubmit="return confirm('Confirmer le retour ?')">
                                     <button type="submit" class="btn btn-sm btn-outline-primary">Enregistrer le retour</button>
+                                </form>
+                            }
+                            @if (emprunt.PeutProlonger)
+                            {
+                                <form asp-action="Prolonger" asp-route-id="@emprunt.Id" method="post" class="mt-2">
+                                    <button type="submit" class="btn btn-sm btn-outline-secondary">Prolonger de @Emprunt.ProlongationEnJours jours</button>
                                 </form>
                             }
                         </td>

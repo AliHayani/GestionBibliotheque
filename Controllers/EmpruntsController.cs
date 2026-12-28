@@ -16,14 +16,21 @@ public class EmpruntsController : Controller
     }
 
     // GET : /Emprunts (les livres non rendus d'abord, le plus urgent en premier)
-    public IActionResult Index()
+    // /Emprunts?retard=true : seulement les emprunts en retard
+    public IActionResult Index(bool retard = false)
     {
         var emprunts = _context.Emprunts
             .Include(e => e.Etudiant)
             .Include(e => e.Exemplaire).ThenInclude(x => x!.Livre)
-            .OrderBy(e => e.DateRetour != null).ThenBy(e => e.DateLimite)
-            .ToList();
-        return View(emprunts);
+            .AsQueryable();
+
+        if (retard)
+        {
+            emprunts = emprunts.Where(e => e.DateRetour == null && DateTime.Today > e.DateLimite);
+        }
+
+        ViewData["Retard"] = retard;
+        return View(emprunts.OrderBy(e => e.DateRetour != null).ThenBy(e => e.DateLimite).ToList());
     }
 
     // GET : /Emprunts/Ajouter
@@ -42,6 +49,20 @@ public class EmpruntsController : Controller
         if (emprunt.EtudiantId != null && !_context.Etudiants.Any(e => e.Id == emprunt.EtudiantId))
         {
             ModelState.AddModelError("EtudiantId", "Cet étudiant n'existe pas.");
+        }
+
+        // Les livres que cet étudiant n'a pas encore rendus.
+        var nonRendus = _context.Emprunts
+            .Where(e => e.EtudiantId == emprunt.EtudiantId && e.DateRetour == null)
+            .ToList();
+
+        if (nonRendus.Any(e => e.EnRetard))
+        {
+            ModelState.AddModelError("EtudiantId", "Cet étudiant a un livre en retard : il doit d'abord le rendre.");
+        }
+        else if (nonRendus.Count >= Emprunt.MaxEmprunts)
+        {
+            ModelState.AddModelError("EtudiantId", $"Cet étudiant a déjà {Emprunt.MaxEmprunts} livres empruntés.");
         }
 
         if (emprunt.ExemplaireId != null && !ExemplairesDisponibles().Any(e => e.Id == emprunt.ExemplaireId))
@@ -93,6 +114,31 @@ public class EmpruntsController : Controller
         }
 
         TempData["Message"] = "Le retour a été enregistré.";
+        return RedirectToAction("Index");
+    }
+
+    // POST : /Emprunts/Prolonger/5
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult Prolonger(int id)
+    {
+        var emprunt = _context.Emprunts.Find(id);
+        if (emprunt == null)
+        {
+            return NotFound();
+        }
+
+        if (!emprunt.PeutProlonger)
+        {
+            TempData["Erreur"] = "Cet emprunt ne peut pas être prolongé.";
+            return RedirectToAction("Index");
+        }
+
+        emprunt.DateLimite = emprunt.DateLimite.AddDays(Emprunt.ProlongationEnJours);
+        emprunt.Prolonge = true;
+        _context.SaveChanges();
+
+        TempData["Message"] = $"L'emprunt est prolongé jusqu'au {emprunt.DateLimite:dd/MM/yyyy}.";
         return RedirectToAction("Index");
     }
 
