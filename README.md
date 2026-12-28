@@ -1,17 +1,7 @@
 # GestionBibliotheque
 
 Application web de gestion des emprunts de livres d'une bibliothèque universitaire.
-Projet scolaire (4e année, EMSI), fait seul. **Date limite : lundi 4 janvier 2027.**
-Le but est que l'étudiant sache expliquer tout le code au professeur.
-
-## Façon de travailler
-- Répondre en français simple. Code et interface en français, Bootstrap avec un design
-  dans `wwwroot/css/site.css`. Le design est terminé : le professeur regarde surtout le C#.
-- Visual Studio est en anglais : donner les noms de menus en anglais.
-- N'utiliser que ce qui est vu en cours (MVC, EF Core Code First, injection de dépendances,
-  Identity). Garder le code court et facile à expliquer.
-- Un seul projet MVC, le contrôleur utilise directement le `DbContext`. Pas de Repository,
-  sauf si le professeur l'exige (question à lui poser).
+Projet de 4e année en ingénierie informatique, EMSI.
 
 ## Structure
 - `Models/` : `Livre`, `Categorie` (enum), `Exemplaire`, `Etudiant`, `Emprunt`
@@ -68,9 +58,9 @@ Aucune n'est obligatoire.
 - `Bibliothecaire__MotDePasse` : facultative, remplace le secret `Bibliothecaire:MotDePasse`
 - `ConnectionStrings__DefaultConnection` : facultative, remplace la connexion à la base
 
-## Fait
+## Fonctionnalités
 - Livres : ajouter, modifier, supprimer, rechercher (ISBN unique)
-- Image de couverture facultative (téléversement, module 7). Sans image, elle est cherchée avec
+- Image de couverture facultative. Sans image, elle est cherchée avec
   l'ISBN chez Amazon, puis Open Library ; sinon, une couverture dessinée en CSS
 - Exemplaires et étudiants : liste et ajout
 - Emprunts : enregistrement, date limite à 14 jours, retour, affichage du retard
@@ -83,17 +73,6 @@ Aucune n'est obligatoire.
 - Le compte étudiant est créé avec l'étudiant, avec un mot de passe provisoire affiché une seule fois.
   « Nouveau mot de passe » (liste des étudiants) crée le compte s'il manque, sinon remplace le mot de
   passe. L'étudiant et son compte sont reliés par l'e-mail
-
-## En cours
-Entraînement à l'oral, une petite question à la fois, avec une note à copier après chaque réponse
-(la dernière est la note 28). Vus : ajout d'un livre, `return`, retard, GET et POST, `_context`,
-rôle du modèle, de la vue et du contrôleur. À revoir : quand faut-il une migration ? La connexion.
-
-## À faire, dans l'ordre (objectif : fini le vendredi 1er janvier)
-1. Répéter la démonstration et les questions sur le code
-2. S'il reste du temps : exemplaires perdus ou abîmés (clôture l'emprunt)
-
-Hors projet : réservations, amendes, e-mails.
 
 ## Limites connues
 - Le mot de passe provisoire n'est pas obligatoirement changé à la première connexion

@@ -30,7 +30,7 @@ public static class ComptesInitiaux
         var motDePasse = app.Configuration["Bibliothecaire:MotDePasse"];
         if (string.IsNullOrEmpty(motDePasse))
         {
-            app.Logger.LogWarning("Aucun bibliothécaire. Choisir son mot de passe (voir CLAUDE.md), puis relancer le site.");
+            app.Logger.LogWarning("Aucun bibliothécaire. Choisir son mot de passe (voir README.md), puis relancer le site.");
             return;
         }
 
