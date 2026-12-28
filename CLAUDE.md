@@ -28,6 +28,9 @@ Windows, SDK .NET 11.0.101, EF Core 11.0.1, SQL Server LocalDB, Visual Studio 20
 (charge de travail « ASP.NET and web development »).
 
 ## Installer et lancer
+Le plus simple : double-cliquer sur `demarrer.cmd` (vérifie les outils, crée la base, ajoute
+les données, lance le site). `demarrer.cmd -Remplacer` remplace une ancienne base, après une
+sauvegarde dans Documents. À la main :
 ```powershell
 dotnet tool install --global dotnet-ef --version 11.0.1
 dotnet restore
