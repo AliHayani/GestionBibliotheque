@@ -36,7 +36,7 @@ if (-not (Test-Path "$env:ProgramFiles\Microsoft SQL Server\*\Tools\Binn\SqlLoca
 }
 if (-not (Get-Command dotnet-ef -ErrorAction SilentlyContinue)) { dotnet tool install --global dotnet-ef --version 11.0.1 }
 
-dotnet build
+dotnet build GestionBibliotheque.csproj
 if ($LASTEXITCODE -ne 0) { Stop-Script 'La compilation a echoue. Si le site tourne deja, arrete-le (Ctrl+C) et recommence.' }
 
 Update-Base

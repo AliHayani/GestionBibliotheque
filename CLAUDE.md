@@ -58,7 +58,8 @@ Compte : `bibliothecaire@example.com`. Le mot de passe reste sur le PC, jamais d
 GitHub. Il sert seulement à créer le compte : ensuite, utiliser « Changer mon mot de passe ».
 
 ## Tester
-Aucun test automatique. Vérifier avec `dotnet build`, puis à la main : ajouter un livre,
+`dotnet test` (arrêter le site avant), ou **Test > Run All Tests** dans Visual Studio. Les 11 tests des
+règles d'emprunt sont dans `GestionBibliotheque.Tests/`, avec une base en mémoire. À la main : ajouter un livre,
 un exemplaire et un étudiant, faire un emprunt, puis enregistrer le retour.
 
 ## Variables d'environnement
@@ -85,11 +86,11 @@ Aucune n'est obligatoire.
 
 ## En cours
 Entraînement à l'oral, une petite question à la fois, avec une note à copier après chaque réponse
-(la dernière est la note 25). Vus : ajout d'un livre, `return`, retard, GET et POST, `_context`,
+(la dernière est la note 28). Vus : ajout d'un livre, `return`, retard, GET et POST, `_context`,
 rôle du modèle, de la vue et du contrôleur. À revoir : quand faut-il une migration ? La connexion.
 
 ## À faire, dans l'ordre (objectif : fini le vendredi 1er janvier)
-1. Quelques tests des règles d'emprunt
+1. Répéter la démonstration et les questions sur le code
 2. S'il reste du temps : exemplaires perdus ou abîmés (clôture l'emprunt)
 
 Hors projet : réservations, amendes, e-mails.

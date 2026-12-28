@@ -5,6 +5,8 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UserSecretsId>ff2c29e2-4627-4bd1-adde-5549675f5cc5</UserSecretsId>
+    <!-- Les tests sont un projet à part. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);GestionBibliotheque.Tests/**</DefaultItemExcludes>
   </PropertyGroup>
 
   <ItemGroup>
