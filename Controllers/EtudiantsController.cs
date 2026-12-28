@@ -96,6 +96,7 @@ public class EtudiantsController : Controller
         {
             Verifier(await _userManager.RemovePasswordAsync(compte));
             Verifier(await _userManager.AddPasswordAsync(compte, motDePasse));
+            Verifier(await _userManager.SetLockoutEndDateAsync(compte, null));
         }
 
         if (!await _userManager.IsInRoleAsync(compte, Roles.Etudiant))
