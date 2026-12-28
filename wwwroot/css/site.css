@@ -357,7 +357,10 @@ table.panneau { border-collapse: separate; border-spacing: 0; max-width: 560px; 
 .lien-fleche::after { display: inline-block; margin-left: 8px; }
 
 /* L'étagère : un dos de livre par vrai livre de la base. */
+.etagere-bloc { text-align: center; }
 .etagere {
+  --arc: 184px;
+  position: relative;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -375,7 +378,7 @@ table.panneau { border-collapse: separate; border-spacing: 0; max-width: 560px; 
   content: "";
   position: absolute;
   inset: -72px 0 0;
-  border-radius: 50% 50% 0 0 / 184px 184px 0 0;
+  border-radius: 50% 50% 0 0 / var(--arc) var(--arc) 0 0;
   background: radial-gradient(56% 60% at 50% 28%, rgba(255, 241, 208, .9), transparent) var(--alcove);
   box-shadow: inset 0 0 0 1px rgba(90, 72, 40, .1), inset 0 12px 28px rgba(90, 72, 40, .12);
   pointer-events: none;
@@ -418,6 +421,34 @@ table.panneau { border-collapse: separate; border-spacing: 0; max-width: 560px; 
   white-space: nowrap;
 }
 .dos:hover, .dos:focus-visible { color: #fff; transform: translateY(-8px); }
+
+/* Pendant l'animation (etagere.js), l'ancien et le nouveau livre sont au même endroit. */
+.en-mouvement { pointer-events: none; }
+/* Les livres qui tombent ne doivent pas agrandir la page. */
+main:has(#etagere) { overflow: clip; }
+.en-mouvement .dos { position: absolute; inset: 0; transform-origin: bottom center; transition: none; }
+#poussiere {
+  position: absolute;
+  z-index: 2;
+  top: 214px; /* La planche est à 324px : 110px de poussière au-dessus. */
+  left: -16px;
+  width: calc(100% + 32px);
+  height: 130px;
+  pointer-events: none;
+}
+.autres-livres {
+  position: relative;
+  z-index: 2;
+  min-height: 44px;
+  margin-top: 24px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--accent);
+}
+.autres-livres:hover { color: var(--accent-fonce); text-decoration: underline; text-underline-offset: 4px; }
+.numero-lot { margin-left: 8px; color: var(--texte-3); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
 
 .acces { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 16px; }
 .acces a {
@@ -639,9 +670,9 @@ table.panneau { border-collapse: separate; border-spacing: 0; max-width: 560px; 
   .container { padding-inline: 16px; }
   .accueil { grid-template-columns: minmax(0, 1fr); padding-block: 16px 40px; }
   .accueil h1 { font-size: 2.5rem; }
-  .etagere { margin-top: 56px; }
+  .etagere-bloc { margin-top: 56px; }
+  .etagere { --arc: 120px; }
   .etagere li { min-width: 0; }
-  .etagere::before { border-radius: 50% 50% 0 0 / 120px 120px 0 0; }
   .acces { grid-template-columns: 1fr; }
   .livres[data-vue="grille"] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }
   .couverture-titre { font-size: 1rem; }

@@ -22,7 +22,8 @@
 
     @if (Model.Count > 0)
     {
-        <ul class="etagere" aria-label="Derniers livres ajoutés">
+        <div class="etagere-bloc">
+        <ul id="etagere" class="etagere" aria-label="Derniers livres ajoutés">
             @foreach (var livre in Model)
             {
                 <li>
@@ -31,6 +32,15 @@
                 </li>
             }
         </ul>
+        @if (nbLivres > 8)
+        {
+            <canvas id="poussiere" aria-hidden="true"></canvas>
+            <button type="button" id="autres-livres" class="autres-livres" hidden>
+                Autres livres <span aria-hidden="true">↓</span>
+                <span id="numero-lot" class="numero-lot" role="status">1 / @Math.Ceiling(nbLivres / 8.0)</span>
+            </button>
+        }
+        </div>
     }
 </section>
 
@@ -62,3 +72,7 @@
         </a>
     }
 </nav>
+
+@section Scripts {
+    <script src="~/js/etagere.js" asp-append-version="true"></script>
+}
